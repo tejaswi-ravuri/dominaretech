@@ -1,15 +1,13 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { CheckCircle2, Target, Eye, Heart } from 'lucide-react'
+import { Target, Eye, Gem } from 'lucide-react'
 import AnimatedCounter from '@/components/ui/AnimatedCounter'
 import {
   containerVariants,
   fadeUpVariants,
-  slideLeftVariants,
-  slideRightVariants,
   viewportConfig,
-  scaleVariants,
+  trackSpotlight,
 } from '@/lib/motion'
 
 type Stat =
@@ -17,8 +15,8 @@ type Stat =
   | { static: string; target?: never; suffix?: never; label: string; description: string }
 
 const STATS: Stat[] = [
-  { target: 50, suffix: '+', label: 'Enterprise Clients', description: 'Across 4 continents' },
-  { target: 10, suffix: '+', label: 'Industries Served', description: 'Diverse sector expertise' },
+  { target: 50, suffix: '+', label: 'Enterprise Clients', description: 'India, Sri Lanka, Dubai & UK' },
+  { target: 4, suffix: '+', label: 'Industries Served', description: 'Diverse sector expertise' },
   { static: '99.9%', label: 'Reliability SLA', description: 'Uptime guaranteed' },
   { static: '24/7', label: 'Support Coverage', description: 'Always-on enterprise support' },
 ]
@@ -26,125 +24,134 @@ const STATS: Stat[] = [
 const VALUES = [
   { icon: Target, label: 'Mission', text: 'To empower organisations with transformative technology that drives measurable business outcomes and lasting competitive advantage.' },
   { icon: Eye, label: 'Vision', text: 'To be the most trusted enterprise technology partner globally — building the digital infrastructure that powers the next generation of industry leaders.' },
-  { icon: Heart, label: 'Values', text: 'Integrity in every engagement, excellence in every deliverable, and partnership in every client relationship — from first deployment to long-term growth.' },
+  { icon: Gem, label: 'Values', text: 'Integrity in every engagement, excellence in every deliverable, and partnership in every client relationship — from first deployment to long-term growth.' },
+]
+
+const CORE_VALUES = [
+  'Client-First Thinking',
+  'Technical Excellence',
+  'Radical Transparency',
+  'Continuous Innovation',
+  'Security by Design',
+  'Global Mindset',
 ]
 
 export default function AboutSection() {
   return (
-    <section id="about" className="section-padding bg-[#0a0a0a] relative overflow-hidden">
-      {/* Subtle background gradient */}
+    <section id="about" className="section-padding bg-ink relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
-        style={{
-          background: 'radial-gradient(ellipse 80% 50% at 50% 100%, rgba(181,145,90,0.04) 0%, transparent 70%)',
-        }}
+        style={{ background: 'radial-gradient(ellipse 60% 40% at 85% 20%, rgba(70,85,214,0.08), transparent 70%)' }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section label */}
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Statement */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
           viewport={viewportConfig}
-          transition={{ duration: 0.5 }}
-          className="mb-16 text-center"
+          className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-16 lg:mb-24"
         >
-          <span className="bronze-label">Who We Are</span>
+          <motion.div variants={fadeUpVariants} className="lg:col-span-3">
+            <span className="eyebrow">Who We Are</span>
+          </motion.div>
+          <div className="lg:col-span-9">
+            <motion.h2 variants={fadeUpVariants} className="section-title mb-10">
+              We build the systems that quietly <em>run</em> ambitious businesses.
+            </motion.h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              <motion.p variants={fadeUpVariants} className="text-silver-400 leading-relaxed">
+                Founded on the belief that technology should be a force multiplier for human ambition,
+                Dominare has grown into an enterprise solutions partner trusted by organisations across
+                industries and borders.
+              </motion.p>
+              <motion.p variants={fadeUpVariants} className="text-silver-400 leading-relaxed">
+                We pair deep technical expertise with strategic thinking &mdash; solving today&rsquo;s problems
+                while laying the foundation for tomorrow&rsquo;s opportunities. Every engagement is a partnership
+                built on transparency and results.
+              </motion.p>
+            </div>
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Left column */}
-          <motion.div
-            variants={slideLeftVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-          >
-            <h2 className="section-title mb-6">
-              Pioneering the Future of Enterprise Technology
-            </h2>
-            <p className="text-[#606060] leading-relaxed mb-6 text-base">
-              Founded on the belief that technology should be a force multiplier for human ambition, Dominare Tech Group has grown into a leading enterprise solutions provider trusted by organisations across industries and continents.
-            </p>
-            <p className="text-[#606060] leading-relaxed mb-10 text-base">
-              We combine deep technical expertise with strategic thinking to deliver solutions that don&rsquo;t just solve today&rsquo;s problems — they build the foundation for tomorrow&rsquo;s opportunities. Every engagement is a partnership built on transparency, expertise, and a shared commitment to results.
-            </p>
-
-            {/* Mission / Vision / Values */}
-            <div className="space-y-5">
-              {VALUES.map(({ icon: Icon, label, text }) => (
-                <div key={label} className="flex gap-4 glass-card p-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#b5915a]/10 flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-5 h-5 text-[#b5915a]" />
-                  </div>
-                  <div>
-                    <h4 className="text-white font-semibold text-sm mb-1">{label}</h4>
-                    <p className="text-[#606060] text-sm leading-relaxed">{text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right column — stats */}
-          <motion.div
-            variants={slideRightVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-          >
-            <div className="grid grid-cols-2 gap-5">
-              {STATS.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  variants={scaleVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={viewportConfig}
-                  transition={{ delay: i * 0.1 }}
-                  className="glass-card p-8 text-center"
-                >
-                  <div className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tight">
-                    {stat.target != null ? (
-                      <AnimatedCounter target={stat.target} suffix={stat.suffix ?? ''} duration={2200} />
-                    ) : (
-                      stat.static
-                    )}
-                  </div>
-                  <div className="text-white font-semibold text-sm mb-1">{stat.label}</div>
-                  <div className="text-[#505050] text-xs">{stat.description}</div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Core values checklist */}
+        {/* Stats — hairline grid, no boxes */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+          className="grid grid-cols-2 lg:grid-cols-4 border-y border-white/[0.08] mb-16 lg:mb-24"
+        >
+          {STATS.map((stat, i) => (
             <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportConfig}
-              className="mt-6 glass-card p-6"
+              key={stat.label}
+              variants={fadeUpVariants}
+              className={`group relative py-8 sm:py-12 px-4 sm:px-6 lg:px-8 ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} border-white/[0.08]`}
             >
-              <p className="text-[#a0a0a0] text-xs font-semibold uppercase tracking-widest mb-4">Core Values</p>
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  'Client-First Thinking',
-                  'Technical Excellence',
-                  'Radical Transparency',
-                  'Continuous Innovation',
-                  'Security by Design',
-                  'Global Mindset',
-                ].map((value) => (
-                  <motion.div key={value} variants={fadeUpVariants} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#b5915a] flex-shrink-0" />
-                    <span className="text-[#a0a0a0] text-sm">{value}</span>
-                  </motion.div>
-                ))}
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700" />
+              <div className="text-silver font-semibold tracking-[-0.04em] mb-3 leading-none" style={{ fontSize: 'clamp(2.75rem, 5vw, 4.5rem)' }}>
+                {stat.target != null ? (
+                  <AnimatedCounter target={stat.target} suffix={stat.suffix ?? ''} duration={2200} />
+                ) : (
+                  stat.static
+                )}
               </div>
+              <div className="text-silver-100 font-medium text-sm mb-1">{stat.label}</div>
+              <div className="text-silver-500 text-xs">{stat.description}</div>
             </motion.div>
-          </motion.div>
-        </div>
+          ))}
+        </motion.div>
+
+        {/* Mission / Vision / Values */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+          className="grid md:grid-cols-3 gap-5 mb-14"
+        >
+          {VALUES.map(({ icon: Icon, label, text }, i) => (
+            <motion.div
+              key={label}
+              variants={fadeUpVariants}
+              onMouseMove={trackSpotlight}
+              className="card-lux p-6 sm:p-8 lg:p-10"
+            >
+              <div className="flex items-center justify-between mb-6 sm:mb-10">
+                <div className="icon-metal w-12 h-12">
+                  <Icon className="w-5 h-5" strokeWidth={1.5} />
+                </div>
+                <span className="font-display italic text-3xl text-silver-600">0{i + 1}</span>
+              </div>
+              <h3 className="font-display text-3xl text-silver-50 mb-3">{label}</h3>
+              <p className="text-silver-400 text-sm leading-relaxed">{text}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Core values */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+          className="flex flex-wrap items-center justify-center gap-3"
+        >
+          <motion.span variants={fadeUpVariants} className="w-full lg:w-auto text-center text-[0.65rem] uppercase tracking-[0.3em] text-silver-600 mb-2 lg:mb-0 lg:mr-2">
+            Core values
+          </motion.span>
+          {CORE_VALUES.map((value) => (
+            <motion.span
+              key={value}
+              variants={fadeUpVariants}
+              className="rounded-full border border-white/10 bg-white/[0.02] px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm text-silver-300 hover:border-white/30 hover:text-white transition-colors duration-300"
+            >
+              {value}
+            </motion.span>
+          ))}
+        </motion.div>
       </div>
     </section>
   )

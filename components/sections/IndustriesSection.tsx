@@ -80,7 +80,7 @@ export default function IndustriesSection() {
         className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
         style={{
-          background: 'radial-gradient(ellipse 60% 40% at 80% 50%, rgba(181,145,90,0.03) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 60% 40% at 80% 50%, rgba(220,225,235,0.03) 0%, transparent 70%)',
         }}
       />
 
@@ -105,12 +105,12 @@ export default function IndustriesSection() {
               className="industry-card glass-card p-6 group cursor-default"
               style={{ background: 'rgba(255,255,255,0.025)' }}
             >
-              <div className="w-11 h-11 rounded-xl bg-[#b5915a]/10 flex items-center justify-center mb-4 group-hover:bg-[#b5915a]/15 transition-colors duration-300">
-                <industry.icon className="w-5 h-5 text-[#b5915a]" />
+              <div className="w-11 h-11 rounded-xl bg-[#d3d7de]/10 flex items-center justify-center mb-4 group-hover:bg-[#d3d7de]/15 transition-colors duration-300">
+                <industry.icon className="w-5 h-5 text-[#d3d7de]" />
               </div>
               <h3 className="text-white font-semibold text-base mb-2">{industry.title}</h3>
               <p className="text-[#505050] text-sm leading-relaxed mb-4">{industry.description}</p>
-              <span className="text-xs text-[#b5915a]/70 font-medium">{industry.count}</span>
+              <span className="text-xs text-[#d3d7de]/70 font-medium">{industry.count}</span>
             </motion.div>
           ))}
         </motion.div>

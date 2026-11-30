@@ -67,7 +67,7 @@ export default function CareersSection() {
         className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
         style={{
-          background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(181,145,90,0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(220,225,235,0.04) 0%, transparent 70%)',
         }}
       />
 
@@ -92,8 +92,8 @@ export default function CareersSection() {
               variants={fadeUpVariants}
               className="glass-card p-5 group cursor-default"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#b5915a]/10 flex items-center justify-center mb-3 group-hover:bg-[#b5915a]/15 transition-colors duration-300">
-                <benefit.icon className="w-4 h-4 text-[#b5915a]" />
+              <div className="w-9 h-9 rounded-xl bg-[#d3d7de]/10 flex items-center justify-center mb-3 group-hover:bg-[#d3d7de]/15 transition-colors duration-300">
+                <benefit.icon className="w-4 h-4 text-[#d3d7de]" />
               </div>
               <h4 className="text-white font-semibold text-sm mb-1">{benefit.label}</h4>
               <p className="text-[#505050] text-xs leading-relaxed">{benefit.description}</p>
@@ -109,7 +109,7 @@ export default function CareersSection() {
           transition={{ duration: 0.6 }}
           className="mb-16 glass-card p-8 md:p-10 relative overflow-hidden"
         >
-          <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#b5915a] to-[#c9a96e] rounded-l-xl" />
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#d3d7de] to-[#ffffff] rounded-l-xl" />
           <div className="pl-4 md:pl-6 grid md:grid-cols-2 gap-6">
             <div>
               <h3 className="text-xl font-bold text-white mb-3">Our Culture</h3>
@@ -154,7 +154,7 @@ export default function CareersSection() {
               <div className="flex items-start justify-between mb-3 gap-3">
                 <div>
                   <h3 className="text-white font-semibold text-base mb-1">{position.title}</h3>
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#b5915a]/10 text-[#b5915a] border border-[#b5915a]/20">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#d3d7de]/10 text-[#d3d7de] border border-[#d3d7de]/20">
                     {position.department}
                   </span>
                 </div>

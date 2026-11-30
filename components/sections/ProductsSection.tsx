@@ -8,12 +8,11 @@ import {
   UserCog,
   BarChart2,
   GitBranch,
-  CheckCircle2,
-  ArrowRight,
+  ArrowUpRight,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
-import { containerVariants, fadeUpVariants, cardHover, cardTap, viewportConfig } from '@/lib/motion'
+import { containerVariants, fadeUpVariants, cardHover, viewportConfig, trackSpotlight } from '@/lib/motion'
 
 interface Product {
   icon: LucideIcon
@@ -114,20 +113,18 @@ const PRODUCTS: Product[] = [
 
 export default function ProductsSection() {
   return (
-    <section id="products" className="section-padding bg-[#111111] relative overflow-hidden">
+    <section id="products" className="section-padding bg-ink-2 relative overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
-        style={{
-          background: 'radial-gradient(ellipse 70% 50% at 50% 100%, rgba(181,145,90,0.04) 0%, transparent 70%)',
-        }}
+        style={{ background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(70,85,214,0.1), transparent 70%)' }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeader
-          label="Our Products"
-          title="Purpose-Built Enterprise Platforms"
-          subtitle="Six integrated products designed to work together or independently — giving you the flexibility to adopt what you need, when you need it."
+          label="Our Platforms"
+          title={<>Purpose-built <em>enterprise</em> platforms</>}
+          subtitle="Integrated products designed to work together or independently — adopt what you need, when you need it."
         />
 
         <motion.div
@@ -135,49 +132,45 @@ export default function ProductsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="no-scrollbar flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2 md:pb-0"
         >
-          {PRODUCTS.map((product) => (
+          {PRODUCTS.map((product, i) => (
             <motion.div
               key={product.name}
               variants={fadeUpVariants}
               whileHover={cardHover}
-              whileTap={cardTap}
-              className="glass-card p-7 group cursor-default flex flex-col"
-              style={{ background: 'rgba(255,255,255,0.025)' }}
+              onMouseMove={trackSpotlight}
+              className="card-lux p-6 sm:p-8 group flex flex-col flex-shrink-0 w-[85%] sm:w-[60%] md:w-auto snap-center"
             >
-              {/* Icon */}
-              <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 flex-shrink-0"
-                style={{ background: product.bgColor }}
-              >
-                <product.icon className="w-7 h-7" style={{ color: product.color }} />
+              <div className="flex items-center justify-between mb-6 sm:mb-10">
+                <div className="icon-metal w-12 h-12 transition-transform duration-700 group-hover:rotate-[8deg]">
+                  <product.icon className="w-5 h-5" strokeWidth={1.5} />
+                </div>
+                <span className="font-display italic text-2xl text-silver-700 group-hover:text-silver-400 transition-colors duration-500">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
               </div>
 
-              {/* Name + tagline */}
-              <h3 className="text-xl font-bold text-white mb-0.5">{product.name}</h3>
-              <p className="text-xs font-medium text-[#b5915a] mb-3 uppercase tracking-wider">{product.tagline}</p>
+              <p className="text-[0.65rem] uppercase tracking-[0.25em] text-silver-500 mb-3">{product.tagline}</p>
+              <h3 className="font-display text-3xl text-silver-50 mb-4">{product.name}</h3>
+              <p className="text-silver-400 text-sm leading-relaxed mb-8">{product.description}</p>
 
-              <p className="text-[#606060] text-sm leading-relaxed mb-5">{product.description}</p>
-
-              {/* Features */}
-              <ul className="space-y-2.5 mb-6 flex-1">
+              <ul className="space-y-3 flex-1">
                 {product.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#b5915a] flex-shrink-0 mt-0.5" />
-                    <span className="text-[#808080] text-sm">{feature}</span>
+                  <li key={feature} className="flex items-start gap-3">
+                    <span className="mt-[0.45rem] w-1 h-1 rotate-45 bg-silver-300 flex-shrink-0" />
+                    <span className="text-silver-300 text-sm">{feature}</span>
                   </li>
                 ))}
               </ul>
-
-              {/* CTA */}
-              <div className="flex items-center gap-1.5 text-[#b5915a] text-sm font-semibold opacity-70 group-hover:opacity-100 transition-all duration-300">
-                Request Demo
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </div>
             </motion.div>
           ))}
         </motion.div>
+
+        <p className="md:hidden mt-5 flex items-center justify-center gap-2 text-[0.65rem] uppercase tracking-[0.3em] text-silver-500">
+          Swipe to explore
+          <ArrowUpRight className="w-3.5 h-3.5 rotate-45" />
+        </p>
       </div>
     </section>
   )
