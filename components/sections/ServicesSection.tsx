@@ -3,118 +3,130 @@
 import { motion } from 'framer-motion'
 import {
   Code2,
-  Brain,
-  Cpu,
-  Cloud,
-  Shield,
-  BarChart3,
-  Zap,
-  Database,
-  Users,
-  Settings,
-  ArrowRight,
+  Boxes,
+  HeartPulse,
+  Scissors,
+  Pill,
+  Server,
+  MonitorPlay,
+  ArrowUpRight,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
-import { containerVariants, fadeUpVariants, cardHover, cardTap, viewportConfig } from '@/lib/motion'
+import { containerVariants, fadeUpVariants, viewportConfig, trackSpotlight, scrollToId } from '@/lib/motion'
 
 interface Service {
   icon: LucideIcon
   title: string
+  kind: 'Service' | 'Product'
   description: string
-  color: string
-  bgColor: string
+  /** Bento grid placement on large screens */
+  span: string
 }
 
 const SERVICES: Service[] = [
   {
     icon: Code2,
-    title: 'Enterprise Software',
-    description: 'Custom-built, mission-critical software engineered for performance, scalability, and long-term reliability at enterprise scale.',
-    color: '#60a5fa',
-    bgColor: 'rgba(96, 165, 250, 0.08)',
+    title: 'Custom Applications',
+    kind: 'Service',
+    description: 'Tailor-made web and mobile applications built around your workflows — designed for performance, security, and long-term scalability.',
+    span: 'lg:col-span-2 lg:row-span-2',
   },
   {
-    icon: Brain,
-    title: 'Artificial Intelligence',
-    description: 'Production-ready AI systems including NLP, computer vision, predictive analytics, and decision automation for real-world impact.',
-    color: '#a78bfa',
-    bgColor: 'rgba(167, 139, 250, 0.08)',
+    icon: Boxes,
+    title: 'Hive ERP',
+    kind: 'Product',
+    description: 'A complete ERP suite unifying finance, inventory, procurement, sales, and HR — giving you real-time visibility across your entire business.',
+    span: '',
   },
   {
-    icon: Cpu,
-    title: 'Intelligent Automation',
-    description: 'End-to-end process automation solutions that eliminate manual overhead, reduce error rates, and accelerate business velocity.',
-    color: '#34d399',
-    bgColor: 'rgba(52, 211, 153, 0.08)',
+    icon: HeartPulse,
+    title: 'Hive HMS',
+    kind: 'Product',
+    description: 'End-to-end hospital management covering patient registration, OPD/IPD, billing, labs, and pharmacy — built for clinics and multi-specialty hospitals.',
+    span: '',
   },
   {
-    icon: Cloud,
-    title: 'Cloud Infrastructure',
-    description: 'Multi-cloud architecture, migration strategies, and managed infrastructure designed for resilience, security, and cost efficiency.',
-    color: '#38bdf8',
-    bgColor: 'rgba(56, 189, 248, 0.08)',
+    icon: Scissors,
+    title: 'Salon Management',
+    kind: 'Product',
+    description: 'Appointments, staff scheduling, billing, memberships, and customer loyalty — everything a modern salon or spa needs in one place.',
+    span: '',
   },
   {
-    icon: Shield,
-    title: 'Cyber Security',
-    description: 'Comprehensive security posture management, threat detection, penetration testing, and compliance frameworks for regulated industries.',
-    color: '#f87171',
-    bgColor: 'rgba(248, 113, 113, 0.08)',
+    icon: Pill,
+    title: 'Hive Pharmacy',
+    kind: 'Product',
+    description: 'Smart pharmacy management with batch and expiry tracking, GST-ready billing, stock alerts, and supplier management.',
+    span: '',
   },
   {
-    icon: BarChart3,
-    title: 'Data Analytics',
-    description: 'Enterprise data lakes, BI platforms, and real-time analytics pipelines that convert raw data into actionable business intelligence.',
-    color: '#fbbf24',
-    bgColor: 'rgba(251, 191, 36, 0.08)',
+    icon: Server,
+    title: 'Dominare Infra Services',
+    kind: 'Service',
+    description: 'Managed IT services — infrastructure setup, monitoring, cloud, networking, and support that keep your operations running without interruption.',
+    span: 'lg:col-span-2',
   },
   {
-    icon: Zap,
-    title: 'Digital Transformation',
-    description: 'Strategic technology modernisation programs that align people, process, and platforms for accelerated digital maturity.',
-    color: '#fb923c',
-    bgColor: 'rgba(251, 146, 60, 0.08)',
-  },
-  {
-    icon: Database,
-    title: 'ERP Development',
-    description: 'Bespoke ERP systems and platform implementations tailored to complex operational needs across manufacturing, logistics, and finance.',
-    color: '#f97316',
-    bgColor: 'rgba(249, 115, 22, 0.08)',
-  },
-  {
-    icon: Users,
-    title: 'CRM Solutions',
-    description: 'Intelligent customer relationship platforms that unify sales, marketing, and service operations with rich automation and analytics.',
-    color: '#ec4899',
-    bgColor: 'rgba(236, 72, 153, 0.08)',
-  },
-  {
-    icon: Settings,
-    title: 'Managed IT Services',
-    description: 'Proactive infrastructure monitoring, support, and optimisation — ensuring peak performance and uptime with 24/7 expert coverage.',
-    color: '#94a3b8',
-    bgColor: 'rgba(148, 163, 184, 0.08)',
+    icon: MonitorPlay,
+    title: 'Vision Digital Boards',
+    kind: 'Product',
+    description: 'Interactive digital display boards for classrooms, boardrooms, and retail — with remote content management and smart collaboration tools.',
+    span: 'lg:col-span-2',
   },
 ]
 
+/** Decorative code-window for the featured tile */
+function CodeArt() {
+  const lines = [
+    ['const', ' app = ', 'dominare', '.build({'],
+    ['  ', 'workflows', ': yours,'],
+    ['  ', 'scale', ': ', '"enterprise"', ','],
+    ['  ', 'secure', ': ', 'true'],
+    ['})'],
+  ]
+  return (
+    <div className="relative mt-10 rounded-2xl border border-white/10 bg-[#07090d]/80 overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)]">
+      <div className="flex items-center gap-1.5 px-4 py-3 border-b border-white/[0.06]">
+        <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+        <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
+        <span className="w-2.5 h-2.5 rounded-full bg-white/5" />
+      </div>
+      <pre className="px-5 py-5 text-[0.8rem] leading-7 font-mono text-silver-500 overflow-hidden">
+        {lines.map((parts, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4 + i * 0.12, duration: 0.5 }}
+          >
+            <span className="text-silver-700 mr-4 select-none">{i + 1}</span>
+            {parts.map((p, j) => (
+              <span key={j} className={j % 2 === 1 ? 'text-silver-200' : ''}>
+                {p}
+              </span>
+            ))}
+            {i === lines.length - 1 && (
+              <span className="inline-block w-2 h-4 ml-1 align-middle bg-silver-300" style={{ animation: 'dotPulse 1s steps(2) infinite' }} />
+            )}
+          </motion.div>
+        ))}
+      </pre>
+    </div>
+  )
+}
+
 export default function ServicesSection() {
   return (
-    <section id="services" className="section-padding bg-[#0a0a0a] relative">
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(181,145,90,0.03) 0%, transparent 70%)',
-        }}
-      />
+    <section id="services" className="section-padding bg-ink-2 relative overflow-hidden">
+      <div className="absolute inset-0 bg-grid opacity-60 pointer-events-none" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeader
           label="What We Do"
-          title="Enterprise Solutions Built to Scale"
-          subtitle="From intelligent automation to cloud-native architecture — every solution we build is engineered for performance, security, and long-term value."
+          title={<>Products &amp; services, <em>built to scale</em></>}
+          subtitle="From custom applications to ready-to-deploy business platforms — every solution we build is engineered for performance, security, and long-term value."
         />
 
         <motion.div
@@ -122,38 +134,59 @@ export default function ServicesSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[minmax(250px,auto)] gap-4"
         >
-          {SERVICES.map((service) => (
-            <motion.div
-              key={service.title}
-              variants={fadeUpVariants}
-              whileHover={cardHover}
-              whileTap={cardTap}
-              className="glass-card p-6 group cursor-default"
-            >
-              {/* Icon */}
-              <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center mb-5 flex-shrink-0"
-                style={{ background: service.bgColor }}
+          {SERVICES.map((service, i) => {
+            const featured = i === 0
+            return (
+              <motion.button
+                key={service.title}
+                type="button"
+                variants={fadeUpVariants}
+                onMouseMove={trackSpotlight}
+                onClick={() => scrollToId('#contact')}
+                className={`card-lux group text-left p-6 sm:p-7 lg:p-8 flex flex-col ${service.span} ${featured ? 'border-conic sm:col-span-2' : ''}`}
               >
-                <service.icon className="w-5 h-5" style={{ color: service.color }} />
-              </div>
+                <div className="flex items-start justify-between mb-6 sm:mb-8">
+                  <div className={`icon-metal ${featured ? 'w-14 h-14' : 'w-11 h-11'}`}>
+                    <service.icon className={featured ? 'w-6 h-6' : 'w-5 h-5'} strokeWidth={1.5} />
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-[0.6rem] uppercase tracking-[0.25em] text-silver-500 border border-white/10 rounded-full px-2.5 py-1">
+                      {service.kind}
+                    </span>
+                    <span className="font-display italic text-2xl text-silver-700 group-hover:text-silver-400 transition-colors duration-500">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                </div>
 
-              <h3 className="text-white font-semibold text-base mb-2 leading-snug">
-                {service.title}
-              </h3>
-              <p className="text-[#606060] text-sm leading-relaxed mb-5">
-                {service.description}
-              </p>
+                <h3
+                  className={`text-silver-50 font-semibold tracking-tight mb-3 ${
+                    featured ? 'text-2xl sm:text-3xl lg:text-4xl' : 'text-xl'
+                  }`}
+                >
+                  {service.title}
+                </h3>
+                <p className={`text-silver-400 leading-relaxed ${featured ? 'text-base max-w-md' : 'text-sm'}`}>
+                  {service.description}
+                </p>
 
-              {/* Hover reveal */}
-              <div className="flex items-center gap-1.5 text-[#b5915a] text-sm font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-0 group-hover:translate-x-0.5">
-                Learn more
-                <ArrowRight className="w-3.5 h-3.5" />
-              </div>
-            </motion.div>
-          ))}
+                {featured && (
+                  <div className="hidden sm:block">
+                    <CodeArt />
+                  </div>
+                )}
+
+                <div className="mt-auto pt-6 sm:pt-8 flex items-center gap-2 text-sm text-silver-300 group-hover:text-white transition-colors">
+                  <span className="link-draw">
+                    {service.kind === 'Product' ? 'Request a demo' : 'Discuss your project'}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </motion.button>
+            )
+          })}
         </motion.div>
       </div>
     </section>

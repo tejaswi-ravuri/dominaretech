@@ -87,7 +87,7 @@ export default function TestimonialsSection() {
         className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
         style={{
-          background: 'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(181,145,90,0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(220,225,235,0.04) 0%, transparent 70%)',
         }}
       />
 
@@ -143,7 +143,7 @@ export default function TestimonialsSection() {
                   <div>
                     <div className="text-white font-semibold text-base">{active.author}</div>
                     <div className="text-[#606060] text-sm mt-0.5">{active.title}</div>
-                    <div className="text-[#b5915a] text-xs font-semibold uppercase tracking-wider mt-1">{active.company}</div>
+                    <div className="text-[#d3d7de] text-xs font-semibold uppercase tracking-wider mt-1">{active.company}</div>
                   </div>
                 </div>
               </motion.div>
@@ -164,7 +164,7 @@ export default function TestimonialsSection() {
             {/* Prev button */}
             <button
               onClick={prev}
-              className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-[#606060] hover:text-white hover:border-[#b5915a]/40 transition-all duration-200"
+              className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-[#606060] hover:text-white hover:border-[#d3d7de]/40 transition-all duration-200"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -179,7 +179,7 @@ export default function TestimonialsSection() {
                   aria-label={`Go to testimonial ${i + 1}`}
                   className={`rounded-full transition-all duration-300 ${
                     i === current
-                      ? 'w-6 h-2.5 bg-[#b5915a]'
+                      ? 'w-6 h-2.5 bg-[#d3d7de]'
                       : 'w-2.5 h-2.5 bg-[#303030] hover:bg-[#505050]'
                   }`}
                 />
@@ -189,7 +189,7 @@ export default function TestimonialsSection() {
             {/* Next button */}
             <button
               onClick={next}
-              className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-[#606060] hover:text-white hover:border-[#b5915a]/40 transition-all duration-200"
+              className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-[#606060] hover:text-white hover:border-[#d3d7de]/40 transition-all duration-200"
               aria-label="Next testimonial"
             >
               <ChevronRight className="w-5 h-5" />

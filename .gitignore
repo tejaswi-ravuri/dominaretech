@@ -17,3 +17,6 @@
 
 # turbopack
 .turbo
+
+# Separate build folder for preview servers
+/.next-preview/

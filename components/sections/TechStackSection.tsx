@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import SectionHeader from '@/components/ui/SectionHeader'
-import { containerVariants, scaleVariants, viewportConfig } from '@/lib/motion'
+import Marquee from '@/components/ui/Marquee'
+import { containerVariants, fadeUpVariants, viewportConfig } from '@/lib/motion'
 
 interface Tech {
   name: string
@@ -31,107 +31,82 @@ const TECH_STACK: Tech[] = [
   { name: 'Terraform', color: '#7B42BC', category: 'DevOps', abbr: 'Tf' },
 ]
 
-const CATEGORIES = ['All', 'Frontend', 'Backend', 'Cloud', 'DevOps', 'AI/ML', 'Database']
+function TechChip({ tech }: { tech: Tech }) {
+  return (
+    <div className="group mx-2 flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-white/[0.01] pl-2 pr-5 py-2 hover:border-white/20 transition-colors duration-300">
+      <span className="icon-metal w-10 h-10 !rounded-xl text-[0.7rem] font-bold tracking-tight text-silver-100">
+        {tech.abbr}
+      </span>
+      <span className="flex flex-col">
+        <span className="text-sm font-medium text-silver-100 whitespace-nowrap">{tech.name}</span>
+        <span className="text-[0.6rem] uppercase tracking-[0.2em] text-silver-600">{tech.category}</span>
+      </span>
+      <span
+        className="ml-1 w-1.5 h-1.5 rounded-full opacity-40 group-hover:opacity-100 transition-opacity"
+        style={{ background: tech.color, boxShadow: `0 0 10px ${tech.color}` }}
+      />
+    </div>
+  )
+}
+
+const STATS = [
+  { value: '16+', label: 'Core Technologies' },
+  { value: '50+', label: 'Integrations Supported' },
+  { value: '100%', label: 'Cloud-Native Capable' },
+  { value: '24/7', label: 'Platform Monitoring' },
+]
 
 export default function TechStackSection() {
-  const [activeCategory, setActiveCategory] = useState('All')
-
-  const filtered = activeCategory === 'All'
-    ? TECH_STACK
-    : TECH_STACK.filter((t) => t.category === activeCategory)
+  const half = Math.ceil(TECH_STACK.length / 2)
+  const rowA = TECH_STACK.slice(0, half)
+  const rowB = TECH_STACK.slice(half)
 
   return (
-    <section id="tech-stack" className="section-padding bg-[#0a0a0a] relative overflow-hidden">
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background: 'radial-gradient(ellipse 50% 50% at 100% 0%, rgba(181,145,90,0.04) 0%, transparent 70%)',
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="tech-stack" className="section-padding bg-ink relative overflow-hidden">
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeader
           label="Innovation Stack"
-          title="Technology We Master"
+          title={<>Technology we <em>master</em></>}
           subtitle="Our engineers are certified and battle-tested across the technologies that power modern enterprises — from cloud-native infrastructure to AI at production scale."
         />
+      </div>
 
-        {/* Category filter */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`filter-pill ${activeCategory === cat ? 'active' : ''}`}
-            >
-              {cat}
-            </button>
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={viewportConfig}
+        transition={{ duration: 1 }}
+        className="space-y-4"
+      >
+        <Marquee duration={45}>
+          {rowA.map((t) => (
+            <TechChip key={t.name} tech={t} />
           ))}
-        </div>
+        </Marquee>
+        <Marquee duration={50} reverse>
+          {rowB.map((t) => (
+            <TechChip key={t.name} tech={t} />
+          ))}
+        </Marquee>
+      </motion.div>
 
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3"
-          layout
+          className="mt-20 grid grid-cols-2 md:grid-cols-4 border-y border-white/[0.08]"
         >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((tech) => (
-              <motion.div
-                key={tech.name}
-                layout
-                variants={scaleVariants}
-                initial="hidden"
-                animate="visible"
-                exit={{ opacity: 0, scale: 0.8 }}
-                className="glass-card py-6 px-3 flex flex-col items-center gap-3 group cursor-default hover:bg-white/[0.05] transition-colors duration-200"
-              >
-                {/* Colored orb / abbr */}
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-xs transition-transform duration-300 group-hover:scale-110"
-                  style={{
-                    background: `${tech.color}18`,
-                    color: tech.color,
-                    border: `1px solid ${tech.color}30`,
-                  }}
-                >
-                  {tech.abbr}
-                </div>
-                <span className="text-[#a0a0a0] text-xs font-medium text-center leading-tight group-hover:text-white transition-colors duration-200">
-                  {tech.name}
-                </span>
-                <span
-                  className="text-[9px] font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  style={{ color: tech.color }}
-                >
-                  {tech.category}
-                </span>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {/* Stats row */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportConfig}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-16 glass-card p-8 grid grid-cols-2 md:grid-cols-4 gap-6"
-        >
-          {[
-            { value: '16+', label: 'Core Technologies' },
-            { value: '50+', label: 'Integrations Supported' },
-            { value: '100%', label: 'Cloud-Native Capable' },
-            { value: '24/7', label: 'Platform Monitoring' },
-          ].map(({ value, label }) => (
-            <div key={label} className="text-center">
-              <div className="text-2xl md:text-3xl font-black text-white mb-1">{value}</div>
-              <div className="text-[#505050] text-sm">{label}</div>
-            </div>
+          {STATS.map(({ value, label }, i) => (
+            <motion.div
+              key={label}
+              variants={fadeUpVariants}
+              className={`py-10 text-center ${i > 0 ? 'md:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t md:border-t-0' : ''} border-white/[0.08]`}
+            >
+              <div className="text-silver font-semibold tracking-[-0.04em] text-4xl md:text-5xl mb-2">{value}</div>
+              <div className="text-silver-500 text-xs uppercase tracking-[0.2em]">{label}</div>
+            </motion.div>
           ))}
         </motion.div>
       </div>
