@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import mark from '@/public/logo-mark-white.png'
 import { EASE, scrollToId, wordVariants } from '@/lib/motion'
+import { openDemo } from '@/components/ui/DemoRequest'
 
 /* Hero starts animating after the preloader has mostly faded */
 const START = 2.3
@@ -200,8 +201,8 @@ export default function HeroSection() {
               Explore Solutions
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
-            <button onClick={() => scrollToId('#contact')} className="btn-ghost">
-              Book a Consultation
+            <button onClick={() => openDemo()} className="btn-ghost">
+              Request a Demo
             </button>
           </motion.div>
 

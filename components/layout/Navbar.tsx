@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import logo from "@/public/logo-white.png";
 import { EASE, scrollToId } from "@/lib/motion";
+import { openDemo } from "@/components/ui/DemoRequest";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -133,10 +134,10 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => handleLinkClick("#contact")}
+              onClick={() => openDemo()}
               className="hidden sm:inline-flex btn-silver !py-2.5 !px-5 !text-sm"
             >
-              Let&rsquo;s talk
+              Request a demo
               <ArrowUpRight className="w-4 h-4" />
             </button>
 
@@ -201,6 +202,19 @@ export default function Navbar() {
                 ),
               )}
             </nav>
+            <motion.button
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6, ease: EASE }}
+              onClick={() => {
+                setMobileOpen(false);
+                openDemo();
+              }}
+              className="relative mt-10 btn-silver self-start"
+            >
+              Request a demo
+              <ArrowUpRight className="w-4 h-4" />
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>
