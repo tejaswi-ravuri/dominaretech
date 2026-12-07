@@ -12,6 +12,7 @@ import TechStackSection from "@/components/sections/TechStackSection";
 import ClientsSection from "@/components/sections/ClientsSection";
 import Preloader from "@/components/ui/Preloader";
 import { WhatsAppFloat } from "@/components/ui/WhatsApp";
+import DemoRequestModal from "@/components/ui/DemoRequest";
 import CareersSection from "@/components/sections/CareersSection";
 import ContactSection from "@/components/sections/ContactSection";
 
@@ -34,6 +35,7 @@ export default function Home() {
       <ContactSection />
       <Footer />
       <WhatsAppFloat />
+      <DemoRequestModal />
     </main>
   );
 }

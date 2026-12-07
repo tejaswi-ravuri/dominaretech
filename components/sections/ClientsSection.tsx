@@ -17,6 +17,9 @@ const CLIENTS: Client[] = [
   { name: 'Krishnaveni Talent School', logo: '/clients/krishnaveni-talent-school.jpg' },
   { name: 'The Masterminds School', logo: '/clients/the-masterminds-school.webp' },
   { name: 'Oakley International School', logo: '/clients/oakley-international-school.png' },
+  { name: 'GMR International School', logo: '/clients/gmr-international-school.png' },
+  { name: "St. Martin's High School", logo: '/clients/st-martins-high-school.png' },
+  { name: 'Alsarah Group', logo: '/clients/alsarah-group.png' },
 ]
 
 /** Logo plaque + name. Shared by the phone marquee and the tablet/desktop grid. */

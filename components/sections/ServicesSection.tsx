@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
+import { openDemo } from '@/components/ui/DemoRequest'
 import { containerVariants, fadeUpVariants, viewportConfig, trackSpotlight, scrollToId } from '@/lib/motion'
 
 interface Service {
@@ -144,7 +145,7 @@ export default function ServicesSection() {
                 type="button"
                 variants={fadeUpVariants}
                 onMouseMove={trackSpotlight}
-                onClick={() => scrollToId('#contact')}
+                onClick={() => (service.kind === 'Product' ? openDemo(service.title) : scrollToId('#contact'))}
                 className={`card-lux group text-left p-6 sm:p-7 lg:p-8 flex flex-col ${service.span} ${featured ? 'border-conic sm:col-span-2' : ''}`}
               >
                 <div className="flex items-start justify-between mb-6 sm:mb-8">
